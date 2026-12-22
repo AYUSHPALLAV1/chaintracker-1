@@ -112,3 +112,15 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ---
 
 *Built with ❤️ for the future of Secure Crypto Analysis.*
+
+## Portable backend setup
+
+Use Python 3.12 from the repository root and install the API dependencies in a fresh environment. The full development snapshot contains Windows-specific packages.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install -r backend/requirements-runtime.txt
+.\.venv\Scripts\python -c "from backend.main import app; print(app.openapi()['paths'].keys())"
+```
+
+This checks route registration. Before starting the scoring service, supply the Elliptic transaction features, classes and edge list under backend/data and feature_importances.csv. Place trusted rf_model.pkl, xgb_model.pkl, scaler.pkl and feature_medians.npy in backend/models. Never load untrusted pickle files. Run `.\.venv\Scripts\python -m uvicorn backend.main:app --host 127.0.0.1` and open http://127.0.0.1:8000/docs. If artifacts are unavailable, full scoring remains unavailable. Outputs are review signals only.
